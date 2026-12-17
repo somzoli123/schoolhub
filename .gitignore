@@ -1,6 +1,7 @@
-config/database.php
 database.sql
 .env
+.env.*
+!.env.example
 vendor/
 .DS_Store
 Thumbs.db

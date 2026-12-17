@@ -49,10 +49,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('/pages/users.php');
     }
 }
-
-$users = $pdo->query('SELECT u.id, u.username, u.role, c.name AS class_name
-                      FROM users u LEFT JOIN classes c ON c.id = u.class_id
-                      ORDER BY FIELD(u.role, "admin", "tanar", "diak"), u.username')->fetchAll();
+$users = $pdo->query("
+    SELECT u.id, u.username, u.role, c.name AS class_name
+    FROM users u
+    LEFT JOIN classes c ON c.id = u.class_id
+    ORDER BY
+        CASE u.role
+            WHEN 'admin' THEN 1
+            WHEN 'tanar' THEN 2
+            WHEN 'diak' THEN 3
+            ELSE 4
+        END,
+        u.username
+")->fetchAll();
 
 $pageTitle = 'Felhasználók';
 $active = 'users';
